@@ -7,7 +7,19 @@ silence_tensorflow()
 
 import tensorflow as tf
 from keras.callbacks import EarlyStopping
-from keras.layers import BatchNormalization, Conv2D, Dense, Dropout, Flatten, Input, MaxPooling2D
+from keras.layers import (
+    BatchNormalization,
+    Conv2D,
+    Dense,
+    Dropout,
+    Flatten,
+    Input,
+    MaxPooling2D,
+    RandomContrast,
+    RandomFlip,
+    RandomRotation,
+    RandomTranslation,
+)
 from keras.models import Sequential
 
 from src.config import (
@@ -46,6 +58,10 @@ def build_model(input_shape: tuple[int, int, int]) -> tf.keras.Model:
     model = Sequential(
         [
             Input(shape=input_shape),
+            RandomFlip("horizontal"),
+            RandomTranslation(0.05, 0.05, fill_mode="nearest"),
+            RandomRotation(0.03, fill_mode="nearest"),
+            RandomContrast(0.1),
             Conv2D(64, (3, 3), activation="relu"),
             BatchNormalization(),
             MaxPooling2D((2, 2)),
