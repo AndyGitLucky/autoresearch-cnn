@@ -22,8 +22,8 @@ def export_model(model, export_tag: str, metrics: dict[str, float], description:
     _reset_dir(versioned_model_path)
     version_dir.mkdir(parents=True, exist_ok=True)
 
-    model.save(CANONICAL_MODEL_PATH)
-    model.save(versioned_model_path)
+    model.export(CANONICAL_MODEL_PATH)
+    model.export(versioned_model_path)
 
     meta = {
         "export_tag": export_tag,
