@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+archive/
+checkpoints/
+run.log
+results.tsv
